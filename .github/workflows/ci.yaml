@@ -11,15 +11,21 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+
+      - name: Set Up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+
       - name: Install Dependencies
         run: npm ci
+
       - name: Run Tests
         run: npm test
+
       - name: Build Docker Image
-        run: |
-          docker build -t node-ci:${{ github.sha }} .
-          docker imaege ls
-      - name check docker image
-        run: docker images       
+        run: docker build -t node-ci:${{ github.sha }} .
+
+      - name: Check Docker Image
+        run: docker images node-ci:${{ github.sha }}
