@@ -1,7 +1,7 @@
-from node :18.16.0-alpine3.18
-workdir /app
-copy package*.json ./
-run npm ci
-copy . .
-expose 3000
-cmd ["npm", "start"]
+FROM node:18.16.0-alpine3.18
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+EXPOSE 3000
+CMD ["npm", "start"]
